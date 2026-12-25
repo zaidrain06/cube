@@ -170,8 +170,18 @@ const { tools } = await client.listTools();
 console.log(tools.map((tool) => tool.name));
 ```
 
-A `chat` call often runs longer than a client's default request timeout. To keep it
-alive, pass a progress token and reset the timeout on progress, as
+A `chat` call often runs longer than a client's default request timeout, so set a longer
+one for it:
+
+```typescript
+const result = await client.callTool(
+  { name: "chat", arguments: { input: "How many orders are there by status?" } },
+  undefined,
+  { timeout: 10 * 60 * 1000 }
+);
+```
+
+A long `run_query` call can also stay alive through progress notifications, as
 [Timeouts][ref-timeouts] describes.
 
 ## Errors
